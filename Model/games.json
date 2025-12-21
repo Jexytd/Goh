@@ -1,3 +1,27 @@
 {
-    "games": []
+    "games": [
+        {
+            "id": 6358567974,
+            "universeid": 2355999843,
+            "name": "Salon de Fiestas",
+            "multipemaps": true,
+            "bytecode": "1-7365148352243754e_29",
+            "maps": []
+        },
+        {
+            "id": 2916899287,
+            "universeid": 1054526971,
+            "name": "Blackhawk Rescue Mission 5",
+            "multipemaps": true,
+            "bytecode": "3-6542876474411625e_28",
+            "maps": [
+                {
+                    "id": 5480112241,
+                    "placeid": 5480112241,
+                    "name": "PVP_Coast",
+                    "bytecode": "1-2898486944271658e_29"
+                }
+            ]
+        }
+    ]
 }
