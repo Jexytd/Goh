@@ -35,7 +35,7 @@ function __GH:CheckGame(id)
 
     for k,v in pairs(GameJSON['games']) do
         if v.id == id then
-            return true
+            return v
         end
     end
     return false
