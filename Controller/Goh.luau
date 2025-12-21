@@ -28,16 +28,34 @@ function __GH:FetchGit(path)
     return (response.Success and response.Body) or response.StatusMessage
 end
 
-function __GH:CheckGame(id)
-    local GameJSON = game:GetService("HttpService"):JSONDecode(self:FetchGit("Model/games.json"))
+function __GH:CheckGame()
+    local HttpService = game:GetService("HttpService")
+    local GameJSON = HttpService:JSONDecode(self:FetchGit("Model/games.json"))
 
-    if type(GameJSON) ~= "table" then return false end;
+    if type(GameJSON) ~= "table" or type(GameJSON.games) ~= "table" then
+        return false
+    end
 
-    for k,v in pairs(GameJSON['games']) do
-        if v.id == id then
-            return v
+    local universeId = game.GameId
+    local placeId = game.PlaceId
+
+    for _, g in pairs(GameJSON.games) do
+        if g.universeid == universeId then
+
+            if not g.multipemaps then
+                return { game = g }
+            end
+
+            for _, m in pairs(g.maps or {}) do
+                if m.placeid == placeId then
+                    return { game = g, map = m }
+                end
+            end
+
+            return { game = g, map = nil }
         end
     end
+
     return false
 end
 
@@ -70,8 +88,7 @@ function __GH:hPOST(url, metadata)
     return (response.Success and response.Body) or response.StatusMessage;
 end
 
-local GH = {}
-setmetatable(GH, {
+return setmetatable({}, {
     __index = function(table, key) 
         return rawget(__GH, key) 
     end, 
@@ -79,17 +96,3 @@ setmetatable(GH, {
         return print("Failed to add val : " .. tostring(table) .. tostring(key) .. tostring(val))
     end
 });
-
-return GH
-
--- EXAMPLE
--- local response = GH:CheckGame(game.PlaceId)
--- print(response)
-
--- local a = function(b, c)
---     -- return GH:hPOST("localhost/Goh/Api/Game.php", {["id"] = game.PlaceId, ["action"]="delete"})
---     return GH:CheckGame(game.PlaceId)
--- end
-
--- local response = GH:SafeCall(a, 1, 2);
--- print(response)

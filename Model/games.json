@@ -1,11 +1,3 @@
 {
-    "games": [
-        {
-            "id": 6358567974,
-            "name": "Salon de Fiestas",
-            "bytecode": "1-7365148352243754e_29",
-            "multipemaps": false,
-            "maps": []
-        }
-    ]
+    "games": []
 }
